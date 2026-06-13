@@ -1,0 +1,604 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#0A0A0B;color:#e2e8f0;min-height:700px;display:flex;flex-direction:column;font-family:var(--font-sans)}
+header{background:rgba(10,10,11,0.97);border-bottom:1px solid rgba(255,255,255,0.06);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:#10b981;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#000;font-size:15px;position:relative}
+.ping{position:absolute;top:-3px;right:-3px;width:9px;height:9px;background:#34d399;border-radius:50%;border:2px solid #0A0A0B;animation:ping 2s infinite}
+@keyframes ping{0%,100%{opacity:1}50%{opacity:0.3}}
+.logo-name{font-size:16px;font-weight:700;color:#fff}
+.ai-b{background:rgba(16,185,129,0.12);color:#34d399;font-size:9px;padding:2px 5px;border-radius:4px;border:1px solid rgba(16,185,129,0.2);font-family:var(--font-mono);margin-left:5px}
+.logo-sub{font-size:8px;color:rgba(255,255,255,0.25);letter-spacing:0.15em;text-transform:uppercase}
+.hbtns{display:flex;align-items:center;gap:6px}
+.hbtn{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.55);border:none;padding:5px 11px;border-radius:999px;font-size:10px;cursor:pointer;font-family:var(--font-mono);display:flex;align-items:center;gap:4px;transition:all 0.15s}
+.hbtn.on{background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.25)}
+.nav{display:flex;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:999px;padding:3px}
+.nav-btn{padding:5px 14px;border:none;background:transparent;color:rgba(255,255,255,0.45);font-size:10px;font-family:var(--font-mono);cursor:pointer;border-radius:999px;transition:all 0.15s}
+.nav-btn.on{background:#fff;color:#000;font-weight:700}
+.view{display:none;flex:1}
+.view.on{display:flex;flex-direction:column}
+.main-grid{display:grid;grid-template-columns:200px 1fr 200px;gap:12px;padding:14px;flex:1;align-items:start}
+.card{background:#16161A;border:1px solid rgba(255,255,255,0.05);border-radius:20px;padding:14px}
+.lbl{font-size:8px;font-family:var(--font-mono);color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.18em;font-weight:700}
+.ring-wrap{display:flex;justify-content:center;margin:10px 0;position:relative}
+.macro-lbl{display:flex;justify-content:space-between;font-size:10px;font-family:var(--font-mono);margin-bottom:3px}
+.mbar{height:3px;background:rgba(255,255,255,0.05);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.mfill{height:100%;border-radius:99px;transition:width 0.5s}
+.wbar{height:12px;background:rgba(14,165,233,0.12);border-radius:99px;overflow:hidden;margin:8px 0}
+.wfill{height:100%;background:#0ea5e9;transition:width 0.5s;border-radius:99px}
+.wbtn{background:rgba(255,255,255,0.04);border:none;color:rgba(255,255,255,0.5);padding:7px;border-radius:12px;font-size:10px;font-family:var(--font-mono);cursor:pointer;flex:1}
+.wbtn:hover{background:rgba(14,165,233,0.1);color:#7dd3fc}
+.mtabs{display:flex;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.05);padding:3px;border-radius:999px}
+.mtab{flex:1;padding:4px 6px;border:none;background:transparent;color:rgba(255,255,255,0.4);font-size:9px;font-family:var(--font-mono);cursor:pointer;border-radius:999px;transition:all 0.15s}
+.mtab.on{background:#faf8f5;color:#000;font-weight:700}
+.scan-z{background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;gap:8px}
+.sbtn{background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.08);padding:6px 12px;border-radius:10px;font-size:10px;font-family:var(--font-mono);cursor:pointer;display:flex;align-items:center;gap:4px}
+.pbtn{padding:3px 10px;border-radius:999px;font-size:10px;font-family:var(--font-mono);cursor:pointer;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.4);border:1px solid transparent;transition:all 0.15s}
+.pbtn.on{background:rgba(16,185,129,0.1);color:#6ee7b7;border-color:rgba(16,185,129,0.2)}
+textarea.desc{width:100%;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:10px;color:#fff;font-size:11px;resize:none;outline:none;font-family:var(--font-sans);margin-top:8px}
+textarea.desc:focus{border-color:rgba(16,185,129,0.3)}
+.abtn{width:100%;padding:12px;background:#fff;color:#000;border:none;border-radius:999px;font-weight:600;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;transition:background 0.15s}
+.abtn:hover{background:#6ee7b7}
+.abtn:disabled{opacity:0.4;cursor:default}
+.res-card{background:#16161A;border:1px solid rgba(16,185,129,0.22);border-radius:20px;padding:16px;margin-top:10px;display:none;animation:fu 0.3s ease}
+.res-card.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(0,0,0,0.2);border-radius:14px;padding:10px;text-align:center;margin:8px 0}
+.rv{font-size:15px;font-weight:700}
+.rl{font-size:8px;color:rgba(255,255,255,0.3);font-family:var(--font-mono)}
+.advice{font-size:10px;color:#cbd5e1;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.1);padding:8px 10px;border-radius:10px;line-height:1.5}
+.score-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:10px;font-family:var(--font-mono);margin-bottom:8px}
+.chat-msgs{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.msg{padding:8px 10px;border-radius:14px;font-size:10px;line-height:1.5;max-width:88%}
+.msg.ai{background:rgba(255,255,255,0.04);color:#e2e8f0;align-self:flex-start}
+.msg.user{background:rgba(16,185,129,0.1);color:#fff;align-self:flex-end}
+.chat-form{display:flex;gap:5px}
+.ci{flex:1;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:7px 10px;color:#fff;font-size:10px;outline:none}
+.ask-btn{background:#fff;color:#000;border:none;border-radius:8px;padding:7px 12px;font-size:10px;font-weight:700;cursor:pointer}
+.ask-btn:disabled{opacity:0.4}
+.log-e{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.mbadge{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.mbadge.breakfast{background:rgba(251,146,60,0.2);color:#fb923c}
+.mbadge.lunch{background:rgba(59,130,246,0.2);color:#60a5fa}
+.mbadge.dinner{background:rgba(167,139,250,0.2);color:#c084fc}
+.mbadge.snack{background:rgba(52,211,153,0.2);color:#34d399}
+.del-btn{background:none;border:none;color:rgba(255,255,255,0.2);cursor:pointer;font-size:12px}
+.del-btn:hover{color:#f87171}
+input[type=file]{display:none}
+.img-prev{width:100%;max-height:130px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,0.08)}
+.img-wrap{position:relative;width:100%}
+.img-clr{position:absolute;top:5px;right:5px;background:rgba(0,0,0,0.7);border:none;color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center}
+.spin{animation:spin 0.9s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chart-view{padding:14px;display:flex;flex-direction:column;gap:14px}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.day-bar-wrap{height:80px;display:flex;align-items:flex-end}
+.day-bar{width:24px;border-radius:6px 6px 0 0;transition:height 0.5s;min-height:4px}
+.day-lbl{font-size:8px;color:rgba(255,255,255,0.3);font-family:var(--font-mono)}
+.day-val{font-size:8px;color:rgba(255,255,255,0.5);font-family:var(--font-mono)}
+.macro-donut-wrap{display:flex;align-items:center;gap:16px}
+.donut-legend{display:flex;flex-direction:column;gap:6px;flex:1}
+.dleg{display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--font-mono)}
+.dleg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.streak-row{display:flex;gap:4px}
+.streak-day{width:18px;height:18px;border-radius:5px;font-size:7px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono)}
+.tip{font-size:10px;color:rgba(255,255,255,0.4);line-height:1.5;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:10px;margin-bottom:6px}
+.rec-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:12px;margin-bottom:8px}
+.rec-kcal{font-size:10px;font-family:var(--font-mono);color:#34d399}
+.toast{position:absolute;bottom:14px;right:14px;background:#34d399;color:#000;padding:8px 14px;border-radius:12px;font-size:10px;font-weight:700;display:none;z-index:99}
+
+.key-banner{background:#111113;border-bottom:1px solid rgba(255,255,255,0.06);padding:10px 18px;display:flex;align-items:center;gap:10px}
+.key-input{flex:1;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:7px 12px;color:#fff;font-size:11px;font-family:var(--font-mono);outline:none;letter-spacing:0.05em}
+.key-input:focus{border-color:rgba(16,185,129,0.4)}
+.key-input.ok{border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.05)}
+.key-btn{padding:7px 14px;background:#10b981;color:#000;border:none;border-radius:10px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--font-mono);white-space:nowrap}
+.key-hint{font-size:9px;color:rgba(255,255,255,0.25);font-family:var(--font-mono)}
+.key-status{font-size:10px;font-family:var(--font-mono);white-space:nowrap}
+</style>
+
+<div class="app" style="position:relative">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">N<div class="ping"></div></div>
+    <div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <span class="logo-name">NÚTRA</span><span class="ai-b">AI v2</span>
+      </div>
+      <div class="logo-sub">Экосистема осознанного питания 2026</div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn on" onclick="switchView('tracker',this)"><i class="ti ti-home" style="font-size:12px" aria-hidden="true"></i> Трекер</button>
+    <button class="nav-btn" onclick="switchView('charts',this)"><i class="ti ti-chart-bar" style="font-size:12px" aria-hidden="true"></i> Графики</button>
+    <button class="nav-btn" onclick="switchView('recipes',this)"><i class="ti ti-chef-hat" style="font-size:12px" aria-hidden="true"></i> Рецепты</button>
+  </div>
+  <div class="hbtns">
+    <button class="hbtn" onclick="toggleSettings(this)"><i class="ti ti-sliders" style="font-size:12px" aria-hidden="true"></i> Цели</button>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:999px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,0.65);font-family:var(--font-mono);display:flex;align-items:center;gap:5px">
+      <div style="width:20px;height:20px;border-radius:50%;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;font-size:9px;color:#6ee7b7;font-weight:700" id="av">A</div>
+      <span id="uname">Алекс</span>
+    </div>
+  </div>
+</header>
+
+<div class="key-banner">
+  <i class="ti ti-key" style="color:rgba(255,255,255,0.3);font-size:16px;flex-shrink:0" aria-hidden="true"></i>
+  <input class="key-input" id="key-inp" type="password" placeholder="Вставь свой Anthropic API ключ (sk-ant-...)">
+  <button class="key-btn" onclick="saveKey()">Сохранить</button>
+  <span class="key-status" id="key-status" style="color:rgba(255,255,255,0.25)">— не задан</span>
+  <span class="key-hint">Ключ хранится только в памяти вкладки и нигде не передаётся</span>
+</div>
+
+<div id="settings-bar" style="display:none;background:#111113;border-bottom:1px solid rgba(255,255,255,0.06);padding:12px 18px">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start">
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Имя</div>
+      <input type="text" value="Алекс" id="inp-name" style="width:100%;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 10px;color:#fff;font-size:11px;outline:none" oninput="onNameChange(this.value)">
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between" class="lbl"><span>Калории</span><span id="s-cal" style="color:#34d399">2200</span></div>
+      <input type="range" min="1600" max="3200" step="50" value="2200" style="width:100%;margin-top:8px" oninput="targets.calories=+this.value;document.getElementById('s-cal').textContent=this.value;updateAll()">
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between" class="lbl"><span>Белки г</span><span id="s-p" style="color:#60a5fa">85</span></div>
+      <input type="range" min="40" max="150" step="5" value="85" style="width:100%;margin-top:8px" oninput="targets.proteins=+this.value;document.getElementById('s-p').textContent=this.value;updateAll()">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <button onclick="waterIntake=0;updateWater()" style="padding:6px 10px;background:rgba(14,165,233,0.08);border:none;color:#7dd3fc;border-radius:8px;font-size:10px;cursor:pointer">Сбросить воду</button>
+      <button onclick="logs=[];renderLog();updateAll()" style="padding:6px 10px;background:rgba(248,113,113,0.08);border:none;color:#fca5a5;border-radius:8px;font-size:10px;cursor:pointer">Очистить дневник</button>
+    </div>
+  </div>
+</div>
+
+<div id="view-tracker" class="view on">
+  <div class="main-grid">
+    <aside style="display:flex;flex-direction:column;gap:10px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="lbl">Баланс дня</div>
+          <span style="font-size:8px;background:rgba(16,185,129,0.1);color:#34d399;font-family:var(--font-mono);padding:2px 6px;border-radius:4px">LIVE</span>
+        </div>
+        <div class="ring-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" stroke="rgba(255,255,255,0.04)" stroke-width="6" fill="none"/>
+            <circle id="ring" cx="50" cy="50" r="44" stroke="#10b981" stroke-width="6" fill="none"
+              stroke-dasharray="276.5" stroke-dashoffset="276.5" stroke-linecap="round"
+              transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.5s"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div id="kcal-total" style="font-size:22px;font-weight:700;color:#fff;line-height:1">900</div>
+            <div id="kcal-sub" style="font-size:8px;color:rgba(255,255,255,0.3);font-family:var(--font-mono);margin-top:1px">из 2200</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.05);padding-top:10px;margin-top:4px">
+          <div class="macro-lbl"><span style="color:rgba(255,255,255,0.45)">Белки</span><span id="mp" style="color:#60a5fa">40/85г</span></div>
+          <div class="mbar"><div id="fp" class="mfill" style="background:#60a5fa;width:47%"></div></div>
+          <div class="macro-lbl"><span style="color:rgba(255,255,255,0.45)">Жиры</span><span id="mf" style="color:#fbbf24">32/70г</span></div>
+          <div class="mbar"><div id="ff" class="mfill" style="background:#fbbf24;width:46%"></div></div>
+          <div class="macro-lbl"><span style="color:rgba(255,255,255,0.45)">Углеводы</span><span id="mc" style="color:#2dd4bf">110/290г</span></div>
+          <div class="mbar"><div id="fc" class="mfill" style="background:#2dd4bf;width:38%"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:5px"><i class="ti ti-droplet" style="color:#38bdf8;font-size:14px" aria-hidden="true"></i><span class="lbl">Вода</span></div>
+          <span id="wlbl" style="font-size:10px;color:#38bdf8;font-family:var(--font-mono);font-weight:700">750/2000</span>
+        </div>
+        <div class="wbar"><div id="wf" class="wfill" style="width:37%"></div></div>
+        <div style="display:flex;gap:5px">
+          <button class="wbtn" onclick="addW(250)">+250мл</button>
+          <button class="wbtn" onclick="addW(500)">+500мл</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Серия дней</div>
+        <div class="streak-row" id="streak-row"></div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-top:6px;font-family:var(--font-mono)">5 дней подряд!</div>
+      </div>
+    </aside>
+
+    <section style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="font-size:16px;font-weight:300;color:#fff">ИИ-сканирование</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px">Фото или описание блюда</div>
+          </div>
+          <div class="mtabs">
+            <button class="mtab" onclick="setMT('breakfast',this)">Завтрак</button>
+            <button class="mtab on" onclick="setMT('lunch',this)">Обед</button>
+            <button class="mtab" onclick="setMT('dinner',this)">Ужин</button>
+            <button class="mtab" onclick="setMT('snack',this)">Перекус</button>
+          </div>
+        </div>
+        <div class="scan-z" id="scan-z">
+          <div id="img-d" style="display:none;width:100%">
+            <div class="img-wrap"><img id="prev-img" class="img-prev" src="" alt="фото"/><button class="img-clr" onclick="clearImg()">✕</button></div>
+          </div>
+          <div id="scan-ph" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+            <i class="ti ti-tools-kitchen-2" style="color:rgba(255,255,255,0.12);font-size:24px" aria-hidden="true"></i>
+            <div style="text-align:center">
+              <div style="font-size:12px;color:rgba(255,255,255,0.7)">Покажи своё блюдо</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px">Загрузи фото или выбери пример</div>
+            </div>
+            <button class="sbtn" onclick="document.getElementById('finp').click()"><i class="ti ti-upload" style="font-size:12px" aria-hidden="true"></i> Загрузить фото</button>
+          </div>
+          <input type="file" id="finp" accept="image/*" onchange="handleFile(this)">
+        </div>
+        <textarea class="desc" id="desc" rows="2" placeholder="Или опиши блюдо текстом..."></textarea>
+        <div style="margin-top:8px">
+          <div class="lbl" style="margin-bottom:5px">Быстрые примеры</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="pbtn" id="p1" onclick="selP('Греческий салат','Греческий салат с оливками, фетой, помидорами и огурцами','p1')">🥗 Греческий салат</button>
+            <button class="pbtn" id="p2" onclick="selP('Овсянка с ягодами','Овсяная каша с малиной, черникой и ложкой меда','p2')">🥣 Овсянка</button>
+            <button class="pbtn" id="p3" onclick="selP('Боул с лососем','Боул с киноа, запеченным лососем и авокадо','p3')">🍱 Боул с лососем</button>
+            <button class="pbtn" id="p4" onclick="selP('Смузи','Смузи из банана, клубники и греческого йогурта','p4')">🥤 Смузи</button>
+          </div>
+        </div>
+        <button class="abtn" id="abtn" onclick="analyze()"><i class="ti ti-sparkles" style="font-size:14px" aria-hidden="true"></i> Запустить ИИ-анализ</button>
+        <div id="err" style="display:none;background:rgba(127,29,29,0.15);border:1px solid rgba(185,28,28,0.2);border-radius:12px;padding:8px 10px;font-size:10px;color:#fca5a5;margin-top:6px;display:none;align-items:center;gap:5px">
+          <i class="ti ti-alert-circle" style="font-size:12px" aria-hidden="true"></i><span id="err-t"></span>
+        </div>
+      </div>
+
+      <div class="res-card" id="res-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <div id="score-b" class="score-badge" style="background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.2)"><i class="ti ti-award" style="font-size:11px" aria-hidden="true"></i> Отлично</div>
+        </div>
+        <div id="rname" style="font-size:15px;font-weight:700;color:#fff"></div>
+        <div class="res-grid">
+          <div><div class="rl">Калории</div><div id="rcal" class="rv"></div></div>
+          <div><div class="rl">Белки</div><div id="rp" class="rv" style="color:#60a5fa"></div></div>
+          <div><div class="rl">Жиры</div><div id="rf" class="rv" style="color:#fbbf24"></div></div>
+          <div><div class="rl">Углеводы</div><div id="rc" class="rv" style="color:#2dd4bf"></div></div>
+        </div>
+        <div id="radv" class="advice"></div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <button onclick="saveMeal()" style="flex:1;padding:8px;background:#34d399;color:#000;border:none;border-radius:12px;font-weight:600;font-size:11px;cursor:pointer">Сохранить в дневник</button>
+          <button onclick="clearRes()" style="padding:8px 12px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.6);border:none;border-radius:12px;font-size:11px;cursor:pointer">Сбросить</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:10px;font-family:var(--font-mono);color:rgba(255,255,255,0.35);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.05)">NÚTRA AI — Бережная поддержка</div>
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg ai">Привет! 🌿 Вставь API-ключ выше — и я отвечу на любые вопросы о питании в реальном времени.</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+          <button onclick="quickQ('Что съесть после тренировки?')" style="padding:3px 8px;border-radius:999px;font-size:9px;font-family:var(--font-mono);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.45);cursor:pointer">После тренировки?</button>
+          <button onclick="quickQ('Как повысить энергию днём?')" style="padding:3px 8px;border-radius:999px;font-size:9px;font-family:var(--font-mono);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.45);cursor:pointer">Энергия днём?</button>
+          <button onclick="quickQ('Сколько белка мне нужно?')" style="padding:3px 8px;border-radius:999px;font-size:9px;font-family:var(--font-mono);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.45);cursor:pointer">Белок для меня?</button>
+        </div>
+        <div class="chat-form">
+          <input class="ci" id="ci" type="text" placeholder="Задай вопрос...">
+          <button class="ask-btn" id="askb" onclick="sendChat()">Спросить</button>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card" style="min-height:280px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="lbl">Дневник</div>
+          <span id="logcnt" style="font-size:9px;font-family:var(--font-mono);background:rgba(16,185,129,0.1);color:#6ee7b7;padding:2px 7px;border-radius:4px">4</span>
+        </div>
+        <div id="log-e" style="max-height:320px;overflow-y:auto"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="view-charts" class="view">
+  <div class="chart-view">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:12px">Калории за 7 дней</div>
+        <div class="week-grid" id="week-bars"></div>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:12px">Распределение макронутриентов</div>
+        <div class="macro-donut-wrap">
+          <svg width="90" height="90" viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="34" stroke="rgba(255,255,255,0.05)" stroke-width="10" fill="none"/>
+            <circle id="don-p" cx="45" cy="45" r="34" stroke="#60a5fa" stroke-width="10" fill="none" stroke-dasharray="213.6" stroke-dashoffset="0" transform="rotate(-90 45 45)"/>
+            <circle id="don-f" cx="45" cy="45" r="34" stroke="#fbbf24" stroke-width="10" fill="none" stroke-dasharray="213.6" stroke-dashoffset="0" transform="rotate(-90 45 45)"/>
+            <circle id="don-c" cx="45" cy="45" r="34" stroke="#2dd4bf" stroke-width="10" fill="none" stroke-dasharray="213.6" stroke-dashoffset="0" transform="rotate(-90 45 45)"/>
+          </svg>
+          <div class="donut-legend" id="donut-leg"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div class="card" style="text-align:center"><div class="lbl">Среднее/день</div><div id="stat-avg" style="font-size:22px;font-weight:700;color:#fff;margin-top:4px">—</div><div style="font-size:9px;color:rgba(255,255,255,0.3);font-family:var(--font-mono)">ккал</div></div>
+      <div class="card" style="text-align:center"><div class="lbl">Лучший день</div><div id="stat-best" style="font-size:22px;font-weight:700;color:#34d399;margin-top:4px">Пт</div><div style="font-size:9px;color:rgba(255,255,255,0.3);font-family:var(--font-mono)">макс. калорий</div></div>
+      <div class="card" style="text-align:center"><div class="lbl">Вода (сред.)</div><div style="font-size:22px;font-weight:700;color:#38bdf8;margin-top:4px">1.6</div><div style="font-size:9px;color:rgba(255,255,255,0.3);font-family:var(--font-mono)">л/день</div></div>
+      <div class="card" style="text-align:center"><div class="lbl">Выполнение</div><div id="stat-pct" style="font-size:22px;font-weight:700;color:#a78bfa;margin-top:4px">—</div><div style="font-size:9px;color:rgba(255,255,255,0.3);font-family:var(--font-mono)">целей за неделю</div></div>
+    </div>
+    <div class="card"><div class="lbl" style="margin-bottom:10px">Советы по итогам недели</div><div id="week-tips"></div></div>
+  </div>
+</div>
+
+<div id="view-recipes" class="view">
+  <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div><div style="font-size:16px;font-weight:300;color:#fff">Рецепты от NÚTRA AI</div><div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px">Персональные рецепты через ИИ</div></div>
+      <button onclick="genRecipes()" style="padding:8px 16px;background:#fff;color:#000;border:none;border-radius:999px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px"><i class="ti ti-sparkles" style="font-size:12px" aria-hidden="true"></i> Сгенерировать</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button onclick="filterRec('all',this)" class="pbtn on" id="rf-all">Все</button>
+      <button onclick="filterRec('breakfast',this)" class="pbtn" id="rf-br">Завтрак</button>
+      <button onclick="filterRec('lunch',this)" class="pbtn" id="rf-ln">Обед</button>
+      <button onclick="filterRec('dinner',this)" class="pbtn" id="rf-dn">Ужин</button>
+      <button onclick="filterRec('snack',this)" class="pbtn" id="rf-sn">Перекус</button>
+    </div>
+    <div id="rec-list" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"></div>
+    <div id="rec-loading" style="display:none;text-align:center;padding:20px;color:rgba(255,255,255,0.3);font-size:12px;font-family:var(--font-mono)"><span class="spin">↻</span> ИИ готовит рецепты...</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer style="height:40px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:8px;color:rgba(255,255,255,0.12);font-family:var(--font-mono)">
+  <span>NÚTRA AI ECOSYSTEM v2.0</span><span>2026</span>
+</footer>
+</div>
+
+<script>
+let apiKey='';
+let waterIntake=750,targets={calories:2200,proteins:85,fats:70,carbs:290,water:2000};
+let mealType='lunch',captImg=null,res=null,selPreset=null;
+let logs=[
+  {id:'1',mealType:'breakfast',mealName:'Овсянка с ягодами',estimatedWeight:'320г',calories:380,proteins:12,fats:10,carbs:58},
+  {id:'2',mealType:'lunch',mealName:'Боул с лососем и авокадо',estimatedWeight:'350г',calories:520,proteins:28,fats:22,carbs:52},
+  {id:'3',mealType:'snack',mealName:'Греческий йогурт с орехами',estimatedWeight:'200г',calories:220,proteins:15,fats:12,carbs:18},
+  {id:'4',mealType:'dinner',mealName:'Запеченная курица с овощами',estimatedWeight:'400г',calories:450,proteins:38,fats:14,carbs:35},
+];
+const weekData=[320,480,550,410,620,530,900];
+const weekDays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+let recipeFilter='all',allRecipes=[];
+
+function saveKey(){
+  const v=document.getElementById('key-inp').value.trim();
+  if(!v.startsWith('sk-ant-')){showToast('Ключ должен начинаться с sk-ant-');return;}
+  apiKey=v;
+  document.getElementById('key-inp').classList.add('ok');
+  document.getElementById('key-status').textContent='✓ Ключ сохранён';
+  document.getElementById('key-status').style.color='#34d399';
+  document.getElementById('key-inp').value='sk-ant-••••••••••••••';
+  showToast('API-ключ сохранён!');
+}
+
+async function callAI(messages,system,maxTokens){
+  if(!apiKey)throw new Error('NO_KEY');
+  const body={model:'claude-sonnet-4-6',max_tokens:maxTokens||1000,messages};
+  if(system)body.system=system;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify(body)
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API error');}
+  const d=await r.json();
+  return d.content.map(i=>i.text||'').join('');
+}
+
+function switchView(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('view-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='charts')renderCharts();
+  if(id==='recipes'&&allRecipes.length===0)renderDefaultRecipes();
+}
+
+function toggleSettings(btn){
+  const p=document.getElementById('settings-bar');
+  const open=p.style.display==='none';
+  p.style.display=open?'block':'none';
+  btn.classList.toggle('on',open);
+}
+
+function onNameChange(v){const n=v||'Пользователь';document.getElementById('uname').textContent=n;document.getElementById('av').textContent=n[0].toUpperCase();}
+function addW(ml){waterIntake=Math.min(waterIntake+ml,targets.water*1.2);updateWater();}
+function updateWater(){const p=Math.min((waterIntake/targets.water)*100,100);document.getElementById('wf').style.width=p+'%';document.getElementById('wlbl').textContent=waterIntake+'/'+targets.water;}
+function getTotals(){return logs.reduce((a,l)=>({calories:a.calories+l.calories,proteins:a.proteins+l.proteins,fats:a.fats+l.fats,carbs:a.carbs+l.carbs}),{calories:0,proteins:0,fats:0,carbs:0});}
+function updateAll(){updateRing();updateMacros();updateWater();}
+
+function updateRing(){
+  const t=getTotals();const pct=Math.min(t.calories/targets.calories,1);const c=276.5;
+  document.getElementById('ring').style.strokeDashoffset=c-(c*pct);
+  document.getElementById('kcal-total').textContent=t.calories;
+  document.getElementById('kcal-sub').textContent='из '+targets.calories;
+}
+
+function updateMacros(){
+  const t=getTotals();
+  document.getElementById('mp').textContent=t.proteins+'/'+targets.proteins+'г';
+  document.getElementById('fp').style.width=Math.min((t.proteins/targets.proteins)*100,100)+'%';
+  document.getElementById('mf').textContent=t.fats+'/'+targets.fats+'г';
+  document.getElementById('ff').style.width=Math.min((t.fats/targets.fats)*100,100)+'%';
+  document.getElementById('mc').textContent=t.carbs+'/'+targets.carbs+'г';
+  document.getElementById('fc').style.width=Math.min((t.carbs/targets.carbs)*100,100)+'%';
+}
+
+function renderStreak(){
+  const days=[true,true,true,true,true,false,false];
+  document.getElementById('streak-row').innerHTML=days.map((d,i)=>`<div class="streak-day" style="background:${d?'rgba(16,185,129,0.2)':'rgba(255,255,255,0.04)'};color:${d?'#34d399':'rgba(255,255,255,0.2)'}">${weekDays[i]}</div>`).join('');
+}
+
+function renderLog(){
+  const c=document.getElementById('log-e');
+  document.getElementById('logcnt').textContent=logs.length;
+  if(!logs.length){c.innerHTML='<p style="font-size:10px;color:rgba(255,255,255,0.2);text-align:center;padding:14px 0">Дневник пуст</p>';return;}
+  c.innerHTML=logs.map(l=>`
+    <div class="log-e">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        <div class="mbadge ${l.mealType}">${l.mealType[0].toUpperCase()}</div>
+        <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,0.9);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l.mealName}</div>
+        <button class="del-btn" onclick="delLog('${l.id}')">✕</button>
+      </div>
+      <div style="font-size:8px;color:rgba(255,255,255,0.3);font-family:var(--font-mono);display:flex;gap:7px">
+        <span>Б:${l.proteins}г</span><span>Ж:${l.fats}г</span><span>У:${l.carbs}г</span><span>•${l.calories}ккал</span>
+      </div>
+    </div>`).join('');
+}
+
+function delLog(id){logs=logs.filter(l=>l.id!==id);renderLog();updateAll();}
+function setMT(t,btn){mealType=t;document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function selP(name,desc,id){selPreset=name;document.getElementById('desc').value=desc;captImg=null;document.getElementById('img-d').style.display='none';document.getElementById('scan-ph').style.display='flex';['p1','p2','p3','p4'].forEach(p=>{const el=document.getElementById(p);if(el)el.classList.toggle('on',p===id);});}
+function handleFile(inp){const file=inp.files[0];if(!file)return;const reader=new FileReader();reader.onloadend=()=>{captImg=reader.result;document.getElementById('prev-img').src=captImg;document.getElementById('img-d').style.display='block';document.getElementById('scan-ph').style.display='none';selPreset=null;['p1','p2','p3','p4'].forEach(p=>{const el=document.getElementById(p);if(el)el.classList.remove('on');});};reader.readAsDataURL(file);}
+function clearImg(){captImg=null;document.getElementById('img-d').style.display='none';document.getElementById('scan-ph').style.display='flex';document.getElementById('finp').value='';}
+function showErr(msg){const b=document.getElementById('err');document.getElementById('err-t').textContent=msg;b.style.display='flex';setTimeout(()=>b.style.display='none',7000);}
+function getScore(cal){if(cal<300)return{txt:'Лёгкий перекус',col:'rgba(251,191,36,0.15)',tc:'#fbbf24'};if(cal<600)return{txt:'Отлично',col:'rgba(16,185,129,0.12)',tc:'#6ee7b7'};return{txt:'Питательно',col:'rgba(167,139,250,0.12)',tc:'#c084fc'};}
+
+async function analyze(){
+  const desc=document.getElementById('desc').value.trim();
+  if(!captImg&&!desc&&!selPreset)return;
+  if(!apiKey){showErr('Сначала введи API-ключ в поле выше!');return;}
+  const btn=document.getElementById('abtn');
+  btn.disabled=true;btn.innerHTML='<span class="spin">↻</span> Анализирую...';
+  document.getElementById('err').style.display='none';clearRes();
+
+  const query=captImg?`Проанализируй блюдо на фото${desc?' ('+desc+')':''}.`:`Проанализируй блюдо: "${desc||selPreset}".`;
+  const prompt=query+` Ответь ТОЛЬКО JSON без пояснений: {"mealName":"...","estimatedWeight":"...г","calories":0,"proteins":0,"fats":0,"carbs":0,"teenFriendlyAdvice":"..."}`;
+
+  const msgs=captImg
+    ?[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:captImg.split(',')[1]}},{type:'text',text:prompt}]}]
+    :[{role:'user',content:prompt}];
+
+  try{
+    const txt=await callAI(msgs,null,1000);
+    const clean=txt.replace(/```json|```/g,'').trim();
+    res=JSON.parse(clean);showRes();
+  }catch(e){
+    if(e.message==='NO_KEY'){showErr('Введи API-ключ выше!');}
+    else{showErr('Ошибка API: '+e.message);}
+  }finally{
+    btn.disabled=false;btn.innerHTML='<i class="ti ti-sparkles" style="font-size:14px" aria-hidden="true"></i> Запустить ИИ-анализ';
+  }
+}
+
+function showRes(){
+  if(!res)return;
+  const sc=getScore(res.calories);
+  const sb=document.getElementById('score-b');
+  sb.style.background=sc.col;sb.style.color=sc.tc;sb.style.borderColor='transparent';
+  sb.innerHTML=`<i class="ti ti-award" style="font-size:11px" aria-hidden="true"></i> ${sc.txt}`;
+  document.getElementById('rname').textContent=res.mealName+' ('+res.estimatedWeight+')';
+  document.getElementById('rcal').textContent=res.calories;
+  document.getElementById('rp').textContent=res.proteins+'г';
+  document.getElementById('rf').textContent=res.fats+'г';
+  document.getElementById('rc').textContent=res.carbs+'г';
+  document.getElementById('radv').textContent=res.teenFriendlyAdvice;
+  document.getElementById('res-card').classList.add('on');
+}
+
+function clearRes(){res=null;document.getElementById('res-card').classList.remove('on');}
+
+function saveMeal(){
+  if(!res)return;
+  logs.unshift({id:Date.now().toString(),mealType,mealName:res.mealName,estimatedWeight:res.estimatedWeight,calories:res.calories,proteins:res.proteins,fats:res.fats,carbs:res.carbs});
+  clearRes();captImg=null;
+  document.getElementById('img-d').style.display='none';
+  document.getElementById('scan-ph').style.display='flex';
+  document.getElementById('desc').value='';selPreset=null;
+  ['p1','p2','p3','p4'].forEach(p=>{const el=document.getElementById(p);if(el)el.classList.remove('on');});
+  renderLog();updateAll();showToast('Блюдо сохранено!');
+}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+
+function quickQ(q){document.getElementById('ci').value=q;sendChat();}
+
+async function sendChat(){
+  const inp=document.getElementById('ci');const msg=inp.value.trim();if(!msg)return;
+  inp.value='';const btn=document.getElementById('askb');btn.disabled=true;
+  appendMsg('user',msg);
+  if(!apiKey){appendMsg('ai','Введи API-ключ выше, чтобы я мог отвечать на вопросы!');btn.disabled=false;return;}
+  try{
+    const txt=await callAI([{role:'user',content:msg}],'Ты дружелюбный нутрициолог в приложении NÚTRA для подростков 12-21 лет. Давай безопасные, позитивные советы по питанию. БЕЗ жёстких диет. Отвечай по-русски, кратко (2-3 предложения), тепло.',600);
+    appendMsg('ai',txt);
+  }catch(e){appendMsg('ai','Ошибка API: '+e.message);}
+  btn.disabled=false;
+}
+
+function appendMsg(s,t){const c=document.getElementById('chat-msgs');const d=document.createElement('div');d.className='msg '+s;d.textContent=t;c.appendChild(d);c.scrollTop=c.scrollHeight;}
+document.getElementById('ci').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
+
+function renderCharts(){
+  const max=Math.max(...weekData,1);
+  document.getElementById('week-bars').innerHTML=weekData.map((v,i)=>`<div class="day-col"><div class="day-val">${v}</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.round((v/max)*70)}px;background:${i===6?'#10b981':'rgba(16,185,129,0.35)'}"></div></div><div class="day-lbl">${weekDays[i]}</div></div>`).join('');
+  const t=getTotals();const total=t.proteins*4+t.fats*9+t.carbs*4||1;
+  const pPct=Math.round((t.proteins*4/total)*100);const fPct=Math.round((t.fats*9/total)*100);const cPct=100-pPct-fPct;
+  const circ=213.6;let off=0;
+  const pArc=circ*(pPct/100);const fArc=circ*(fPct/100);const cArc=circ*(cPct/100);
+  document.getElementById('don-p').style.strokeDasharray=pArc+' '+(circ-pArc);document.getElementById('don-p').style.strokeDashoffset=-off;off+=pArc;
+  document.getElementById('don-f').style.strokeDasharray=fArc+' '+(circ-fArc);document.getElementById('don-f').style.strokeDashoffset=-off;off+=fArc;
+  document.getElementById('don-c').style.strokeDasharray=cArc+' '+(circ-cArc);document.getElementById('don-c').style.strokeDashoffset=-off;
+  document.getElementById('donut-leg').innerHTML=`<div class="dleg"><div class="dleg-dot" style="background:#60a5fa"></div><span style="color:rgba(255,255,255,0.6)">Белки</span><span style="color:#60a5fa;margin-left:auto">${pPct}%</span></div><div class="dleg"><div class="dleg-dot" style="background:#fbbf24"></div><span style="color:rgba(255,255,255,0.6)">Жиры</span><span style="color:#fbbf24;margin-left:auto">${fPct}%</span></div><div class="dleg"><div class="dleg-dot" style="background:#2dd4bf"></div><span style="color:rgba(255,255,255,0.6)">Углеводы</span><span style="color:#2dd4bf;margin-left:auto">${cPct}%</span></div>`;
+  const avg=Math.round(weekData.reduce((a,b)=>a+b,0)/weekData.length);const bestIdx=weekData.indexOf(Math.max(...weekData));
+  document.getElementById('stat-avg').textContent=avg;document.getElementById('stat-best').textContent=weekDays[bestIdx];
+  document.getElementById('stat-pct').textContent=Math.round((weekData.filter(v=>v>=targets.calories*0.8).length/7)*100)+'%';
+  document.getElementById('week-tips').innerHTML=[
+    {ico:'ti-droplet',col:'#38bdf8',t:'Гидратация',txt:'В среднем ты выпиваешь 1.6л — чуть ниже нормы. Попробуй держать бутылку воды на виду.'},
+    {ico:'ti-meat',col:'#60a5fa',t:'Белок',txt:'Потребление белка стабильное. Можно добавить рыбу 2 раза в неделю.'},
+    {ico:'ti-sun',col:'#fbbf24',t:'Завтрак',txt:'Завтраки пропускаются в 30% дней. Даже небольшой перекус утром улучшит концентрацию.'},
+  ].map(tip=>`<div class="tip" style="display:flex;gap:10px;align-items:flex-start"><i class="ti ${tip.ico}" style="color:${tip.col};font-size:16px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><div><div style="font-size:10px;font-weight:600;color:#fff;margin-bottom:2px">${tip.t}</div><div style="font-size:10px;color:rgba(255,255,255,0.45);line-height:1.4">${tip.txt}</div></div></div>`).join('');
+}
+
+function renderDefaultRecipes(){
+  allRecipes=[
+    {type:'breakfast',name:'Боул с асаи и гранолой',kcal:340,time:'10 мин',tags:['Завтрак','Антиоксиданты'],desc:'Пюре асаи, банан, гранола, ягоды, кокосовая стружка.'},
+    {type:'lunch',name:'Киноа с запеченными овощами',kcal:420,time:'25 мин',tags:['Обед','Белок'],desc:'Киноа, баклажан, цукини, перец, оливковое масло.'},
+    {type:'dinner',name:'Семга на пару с брокколи',kcal:380,time:'20 мин',tags:['Ужин','Омега-3'],desc:'Филе семги, брокколи, лимон, зелень.'},
+    {type:'snack',name:'Энергетические шарики',kcal:180,time:'15 мин',tags:['Перекус','Без выпечки'],desc:'Овсянка, арахисовая паста, мёд, семена чиа.'},
+    {type:'breakfast',name:'Смузи-боул из шпината',kcal:290,time:'8 мин',tags:['Завтрак','Железо'],desc:'Шпинат, банан, авокадо, миндальное молоко.'},
+    {type:'lunch',name:'Тайский суп с тофу',kcal:310,time:'30 мин',tags:['Обед','Вегетарианский'],desc:'Кокосовое молоко, тофу, лемонграсс, грибы, рисовая лапша.'},
+  ];
+  renderRecipeList();
+}
+
+function filterRec(f,btn){
+  recipeFilter=f;
+  ['all','br','ln','dn','sn'].forEach(id=>{const el=document.getElementById('rf-'+id);if(el)el.classList.remove('on');});
+  btn.classList.add('on');renderRecipeList();
+}
+
+function renderRecipeList(){
+  const typeMap={br:'breakfast',ln:'lunch',dn:'dinner',sn:'snack'};
+  const target=recipeFilter==='all'?null:(typeMap[recipeFilter]||recipeFilter);
+  const filtered=target?allRecipes.filter(r=>r.type===target):allRecipes;
+  const typeColor={breakfast:'#fb923c',lunch:'#60a5fa',dinner:'#c084fc',snack:'#34d399'};
+  const typeLabel={breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин',snack:'Перекус'};
+  document.getElementById('rec-list').innerHTML=filtered.map(r=>`
+    <div class="rec-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:6px">
+        <div><div style="font-size:12px;font-weight:600;color:#fff">${r.name}</div><div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">${r.tags.map(t=>`<span style="font-size:8px;font-family:var(--font-mono);background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:2px 6px;border-radius:4px">${t}</span>`).join('')}</div></div>
+        <div style="text-align:right;flex-shrink:0"><div class="rec-kcal">${r.kcal} ккал</div><div style="font-size:9px;color:rgba(255,255,255,0.3);font-family:var(--font-mono);margin-top:2px"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> ${r.time}</div></div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.45);line-height:1.5;margin-bottom:8px">${r.desc}</div>
+      <div style="display:flex;gap:5px;align-items:center">
+        <span style="font-size:8px;font-family:var(--font-mono);background:rgba(255,255,255,0.04);color:${typeColor[r.type]};padding:2px 8px;border-radius:4px">${typeLabel[r.type]}</span>
+        <button onclick='addRecipeToLog(${JSON.stringify(r)})' style="margin-left:auto;padding:4px 10px;background:rgba(16,185,129,0.1);color:#6ee7b7;border:none;border-radius:8px;font-size:9px;cursor:pointer;font-family:var(--font-mono)">+ В дневник</button>
+      </div>
+    </div>`).join('');
+}
+
+function addRecipeToLog(r){logs.unshift({id:Date.now().toString(),mealType:r.type,mealName:r.name,estimatedWeight:'300г',calories:r.kcal,proteins:Math.round(r.kcal*0.15/4),fats:Math.round(r.kcal*0.3/9),carbs:Math.round(r.kcal*0.55/4)});renderLog();updateAll();showToast('Рецепт добавлен!');}
+
+async function genRecipes(){
+  if(!apiKey){showToast('Введи API-ключ!');return;}
+  const rl=document.getElementById('rec-loading');rl.style.display='block';document.getElementById('rec-list').innerHTML='';
+  try{
+    const txt=await callAI([{role:'user',content:'Придумай 6 здоровых и вкусных рецептов для подростков. 2 завтрака, 2 обеда, 1 ужин, 1 перекус. Ответь ТОЛЬКО JSON массивом: [{"type":"breakfast|lunch|dinner|snack","name":"...","kcal":0,"time":"...мин","tags":["..."],"desc":"..."}]'}],null,1500);
+    const clean=txt.replace(/```json|```/g,'').trim();
+    allRecipes=JSON.parse(clean);renderRecipeList();showToast('Рецепты от ИИ готовы!');
+  }catch(e){renderDefaultRecipes();showToast('Загружены базовые рецепты');}
+  finally{rl.style.display='none';}
+}
+
+renderLog();updateAll();renderStreak();renderDefaultRecipes();
+</script>
